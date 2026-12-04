@@ -130,7 +130,7 @@ export function Hero({ lang }: HeroProps) {
           >
             {dictionary['hero-lede']}
           </p>
-          <ul className="flex flex-wrap gap-2" aria-label="Stack">
+          <ul className="flex flex-wrap gap-2" aria-label={dictionary['stack']}>
             {STACK.map((tech, index) => (
               <li
                 key={tech}

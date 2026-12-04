@@ -14,7 +14,7 @@ import { Header } from '@/components/ui/header'
 import { ScrollToTop } from '@/components/ui/scroll-to-top'
 
 import { BASE_URL, SITE_NAME, TWITTER_HANDLE } from '@/lib/constants'
-import { getCanonicalUrl, getLanguageAlternates } from '@/lib/utils'
+import { homeSeo } from '@/lib/seo'
 
 const plexSans = IBM_Plex_Sans({
   variable: '--font-plex-sans',
@@ -53,79 +53,38 @@ type LayoutParams = {
   }>
 }
 
-const homeCopy = {
-  en: {
-    title: 'Luis Esteban Ramirez | Software Developer',
-    description:
-      'Personal portfolio of Luis Esteban Ramirez, software developer specialized in web development and applications. Experience in React, TypeScript, and full-stack development.',
-    keywords: [
-      'Luis Esteban',
-      'Software Developer',
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Tailwind CSS',
-      'Colombia',
-      'Portfolio',
-    ],
-  },
-  es: {
-    title: 'Luis Esteban Ramírez | Desarrollador de Software',
-    description:
-      'Portafolio personal de Luis Esteban Ramírez, desarrollador de software especializado en desarrollo web y aplicaciones. Experiencia en React, TypeScript y desarrollo full-stack.',
-    keywords: [
-      'Luis Esteban',
-      'Desarrollador de Software',
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Tailwind CSS',
-      'Colombia',
-      'Portafolio',
-    ],
-  },
-} as const
-
 export async function generateMetadata({
   params,
 }: LayoutParams): Promise<Metadata> {
   const { lang } = await params
   const validLang = lang === 'es' ? 'es' : 'en'
-  const path = `/${validLang}`
-  const canonicalUrl = getCanonicalUrl(path)
-  const alternateEn = getCanonicalUrl('/en')
-  const alternateEs = getCanonicalUrl('/es')
-  const { title, description, keywords } = homeCopy[validLang]
+  const seo = homeSeo(validLang)
 
   return {
     metadataBase: new URL(BASE_URL),
-    title,
-    description,
-    keywords: [...keywords],
-    authors: [{ name: 'Luis Esteban Ramirez' }],
-    creator: 'Luis Esteban Ramirez',
-    publisher: 'Luis Esteban Ramirez',
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
+    authors: [{ name: seo.authorName }],
+    creator: seo.authorName,
+    publisher: seo.authorName,
     alternates: {
-      canonical: canonicalUrl,
-      languages: getLanguageAlternates(
-        validLang,
-        canonicalUrl,
-        validLang === 'en' ? alternateEs : alternateEn
-      ),
+      canonical: seo.canonicalUrl,
+      languages: seo.languages,
     },
     openGraph: {
       type: 'website',
       locale: validLang === 'en' ? 'en_US' : 'es_ES',
       alternateLocale: validLang === 'en' ? 'es_ES' : 'en_US',
-      url: canonicalUrl,
-      title,
-      description,
+      url: seo.canonicalUrl,
+      title: seo.title,
+      description: seo.description,
       siteName: `${SITE_NAME} Portfolio`,
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description,
+      title: seo.title,
+      description: seo.description,
       creator: TWITTER_HANDLE,
     },
     robots: {
@@ -143,19 +102,6 @@ export async function generateMetadata({
       google: 'gv-xgsjg4sm7rtc4i.dv.googlehosted.com',
     },
   }
-}
-
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Luis Esteban Ramírez',
-  url: BASE_URL,
-  sameAs: [
-    'https://github.com/LEstebanR',
-    'https://www.linkedin.com/in/lestebanr/',
-  ],
-  jobTitle: 'Software Developer',
-  knowsAbout: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
 }
 
 export default async function RootLayout({
@@ -176,10 +122,6 @@ export default async function RootLayout({
           type="application/rss+xml"
           title="Luis Esteban: Blog"
           href="/feed.xml"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </head>
       <body

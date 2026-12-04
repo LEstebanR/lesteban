@@ -158,14 +158,28 @@ export async function getAllPostUrls(lang: 'en' | 'es'): Promise<string[]> {
   return urls
 }
 
+/**
+ * Calendar date from frontmatter. Invalid or empty values are omitted so a
+ * sitemap lastmod is never replaced with "now".
+ */
+export function contentLastModified(
+  value: string | Date | undefined | null
+): Date | undefined {
+  if (value == null || value === '') return undefined
+  const time = new Date(value).getTime()
+  if (Number.isNaN(time)) return undefined
+  return new Date(time)
+}
+
 /** Newest `updatedDate` or `date` among posts. Invalid dates are ignored. */
 export function latestPostDate(
   posts: { date: string; updatedDate?: string }[]
 ): Date | undefined {
   let latest: number | undefined
   for (const post of posts) {
-    const time = new Date(post.updatedDate || post.date).getTime()
-    if (Number.isNaN(time)) continue
+    const date = contentLastModified(post.updatedDate || post.date)
+    if (!date) continue
+    const time = date.getTime()
     if (latest === undefined || time > latest) latest = time
   }
   return latest === undefined ? undefined : new Date(latest)

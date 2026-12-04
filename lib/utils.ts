@@ -27,16 +27,15 @@ export function getLanguageAlternates(
   lang: 'en' | 'es',
   canonicalUrl: string,
   alternateUrl?: string
-): Record<string, string> {
+): { en?: string; es?: string; 'x-default': string } {
   const alternateLang = lang === 'en' ? 'es' : 'en'
-  const languages: Record<string, string> = {
+  const languages: { en?: string; es?: string; 'x-default': string } = {
     [lang]: canonicalUrl,
+    'x-default': lang === 'en' ? canonicalUrl : (alternateUrl ?? canonicalUrl),
   }
   if (alternateUrl) {
     languages[alternateLang] = alternateUrl
   }
-  languages['x-default'] =
-    lang === 'en' ? canonicalUrl : (alternateUrl ?? canonicalUrl)
   return languages
 }
 
