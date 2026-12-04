@@ -17,7 +17,8 @@ test.describe('Homepage', () => {
     await expect(
       page.locator('header').getByRole('link', { name: 'Luis Esteban' })
     ).toBeVisible()
-    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('main h1')).toHaveCount(1)
+    await expect(page.locator('main h1')).toHaveText(/^Hi, I'm\s*Luis Esteban$/)
   })
 
   test('loads correctly at /es with all key sections visible', async ({
@@ -33,7 +34,10 @@ test.describe('Homepage', () => {
     await expect(
       page.getByRole('link', { name: /blog/i }).first()
     ).toBeVisible()
-    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(page.locator('main h1')).toHaveCount(1)
+    await expect(page.locator('main h1')).toHaveText(
+      /^Hola, soy\s*Luis Esteban$/
+    )
   })
 
   test('page has correct lang attribute for /en', async ({ page }) => {

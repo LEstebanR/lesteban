@@ -58,6 +58,7 @@ mock.module('@/hooks/use-has-mounted', () => ({
 const MOCK_DICT: Record<string, string> = {
   // Hero
   hello: 'Hello,',
+  stack: 'Stack',
   'hero-status': 'Building my own products',
   'hero-role': 'Software developer & indie hacker',
   'hero-lede': 'I build web products end to end.',
@@ -129,8 +130,10 @@ const { Contact } = await import('@/components/contact')
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
 describe('Hero', () => {
-  test('renders the name', () => {
+  test('renders the name once in the heading', () => {
     render(<Hero lang="en" />)
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading.textContent?.match(/Luis Esteban/g)).toHaveLength(1)
     expect(screen.getByText('Luis Esteban')).toBeDefined()
   })
 

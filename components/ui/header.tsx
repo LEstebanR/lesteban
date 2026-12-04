@@ -35,7 +35,11 @@ import { Icon } from '@/components/ui/icon'
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 
 // Mobile-only links (preserved previous links)
-const MOBILE_LINKS: { icon: React.ReactNode; href: string; label: string }[] = [
+const MOBILE_LINKS: {
+  icon: React.ReactNode
+  href: string
+  label: 'github' | 'linkedin' | 'email'
+}[] = [
   {
     icon: (
       <svg
@@ -50,7 +54,7 @@ const MOBILE_LINKS: { icon: React.ReactNode; href: string; label: string }[] = [
       </svg>
     ),
     href: 'https://github.com/LEstebanR',
-    label: 'Github',
+    label: 'github',
   },
   {
     icon: (
@@ -66,12 +70,12 @@ const MOBILE_LINKS: { icon: React.ReactNode; href: string; label: string }[] = [
       </svg>
     ),
     href: 'https://www.linkedin.com/in/lestebanr/',
-    label: 'Linkedin',
+    label: 'linkedin',
   },
   {
     icon: <Icon name="mail" />,
     href: 'mailto:leramirezca@gmail.com',
-    label: 'Email',
+    label: 'email',
   },
 ]
 
@@ -254,7 +258,7 @@ export function Header() {
                           className="flex items-center gap-2"
                         >
                           {link.icon}
-                          {link.label}
+                          {dictionary[link.label]}
                         </a>
                       </DropdownMenuItem>
                     ))}

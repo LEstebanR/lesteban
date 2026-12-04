@@ -1,4 +1,5 @@
 import {
+  contentLastModified,
   getAllPostUrls,
   getAllPosts,
   getPostByUrl,
@@ -231,6 +232,21 @@ Hello <script>alert('xss')</script> world
     test('strips onerror event handlers from rendered HTML', async () => {
       const post = await getPostByUrl(fixtureUrl, 'en')
       expect(post?.content).not.toContain('onerror')
+    })
+  })
+
+  describe('contentLastModified', () => {
+    test('keeps a real calendar date and drops empty or invalid values', () => {
+      expect(contentLastModified(undefined)).toBeUndefined()
+      expect(contentLastModified(null)).toBeUndefined()
+      expect(contentLastModified('')).toBeUndefined()
+      expect(contentLastModified('not-a-date')).toBeUndefined()
+      expect(contentLastModified('2025-11-01')?.toISOString()).toBe(
+        '2025-11-01T00:00:00.000Z'
+      )
+      expect(
+        contentLastModified(new Date('2025-11-01T12:00:00.000Z'))?.toISOString()
+      ).toBe('2025-11-01T12:00:00.000Z')
     })
   })
 

@@ -86,6 +86,7 @@ test('blog cards are reachable and announce their title once', async ({
   await card.focus()
   await expect(card).toBeFocused()
   await expect(card.locator('img')).toHaveAttribute('alt', '')
-  const name = await card.locator('h3 .sr-only').textContent()
-  await expect(card).toHaveAccessibleName(new RegExp(`^.*${name}`))
+  const title = '5 things I learned from my first marathon'
+  await expect(card.locator('h3')).toHaveText(title)
+  await expect(card).toHaveAccessibleName(new RegExp(title))
 })
