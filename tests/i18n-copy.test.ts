@@ -2,8 +2,9 @@ import en from '@/app/[lang]/dictionaries/en.json'
 import es from '@/app/[lang]/dictionaries/es.json'
 import { describe, expect, test } from 'bun:test'
 
-/** Brands, product names, and the loanword "blog", which match in both locales. */
+/** Brands, product names, and the loanwords "apps" and "blog", which match in both locales. */
 const SAME_IN_BOTH = new Set([
+  'apps',
   'blog',
   'github',
   'linkedin',

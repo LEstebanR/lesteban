@@ -9,12 +9,31 @@ export type Project = {
   repo?: string
 }
 
+export type App = {
+  /** Brand name in each language. */
+  name: { en: string; es: string }
+  description: 'hoy-tambien-description'
+  /** Origin of the app; links append the page language (`/es`, `/en`). */
+  url: string
+  /** Screenshot path, completed with `-{lang}-{theme}.webp`. */
+  image: string
+}
+
 export type Skills = {
   frontend: string[]
   backend: string[]
   database: string[]
   programing_languages: string[]
 }
+
+export const APPS: App[] = [
+  {
+    name: { en: 'Today too', es: 'Hoy también' },
+    description: 'hoy-tambien-description',
+    url: 'https://habitos.lesteban.dev',
+    image: '/apps/hoy-tambien',
+  },
+]
 
 export const EXPERIENCE: Record<string, ExperienceType> = {
   aleluya_product_engineer: {

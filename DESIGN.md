@@ -51,7 +51,7 @@ Scale: 12 (mono data) · 14 · 16/18 (body) · 20/24 (card titles) · 30 (sectio
 ## 4. Layout
 
 - Container: `max-w-6xl`, gutters `px-4 md:px-8`, left-aligned throughout.
-- Home order: Hero → Experience → Projects → Skills → Contact, `gap-24 md:gap-32`.
+- Home order: Hero → Experience → Projects → Apps → Skills → Contact, `gap-24 md:gap-32`.
 - Section heading (`components/section-heading.tsx`): `/` marker + title + hairline to the edge.
 - Experience: vertical rail (`border-l`) with square nodes; the current role's node glows.
 - Skills: table-like rows (label column 240px + tag cluster).

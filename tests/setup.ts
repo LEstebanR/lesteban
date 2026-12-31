@@ -1,6 +1,7 @@
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 
-GlobalRegistrator.register()
+// A real URL: cookies are not stored on about:blank
+GlobalRegistrator.register({ url: 'http://localhost/' })
 
 // Query what assistive tech perceives: text hidden with aria-hidden (e.g.
 // ScrambleText's glyphs while a decode pass is running) is skipped

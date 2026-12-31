@@ -76,6 +76,17 @@ export async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
     })
   )
 
+  // Like home, the apps page has no content date.
+  const apps = (['en', 'es'] as const).map((lang) =>
+    sitemapEntry({
+      lang,
+      path: `/${lang}/apps`,
+      alternatePath: lang === 'en' ? '/es/apps' : '/en/apps',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    })
+  )
+
   const enBlogRoutes = enPosts.map((post) =>
     sitemapEntry({
       lang: 'en',
@@ -98,5 +109,5 @@ export async function buildSitemap(): Promise<MetadataRoute.Sitemap> {
     })
   )
 
-  return [...homes, ...blogs, ...enBlogRoutes, ...esBlogRoutes]
+  return [...homes, ...apps, ...blogs, ...enBlogRoutes, ...esBlogRoutes]
 }

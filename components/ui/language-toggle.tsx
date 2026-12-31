@@ -4,6 +4,8 @@ import { Button } from './button'
 
 import { usePathname, useRouter } from 'next/navigation'
 
+import { saveLang } from '@/lib/preferences'
+
 export function LanguageToggle() {
   const router = useRouter()
   const pathname = usePathname()
@@ -25,7 +27,10 @@ export function LanguageToggle() {
       aria-label={
         currentLang === 'en' ? 'Switch to Spanish' : 'Cambiar a inglés'
       }
-      onClick={() => router.push(`/${nextLang}${pathAfterLang}`)}
+      onClick={() => {
+        saveLang(nextLang)
+        router.push(`/${nextLang}${pathAfterLang}`)
+      }}
     >
       {nextLang.toUpperCase()}
     </Button>

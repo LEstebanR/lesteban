@@ -10,17 +10,20 @@ import { useTheme } from 'next-themes'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 
+import { saveTheme } from '@/lib/preferences'
+
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const dictionary = getClientDictionary(useLang())
+  const toggle = () => {
+    // Resolved, so the first click also flips a 'system' preference
+    const next = resolvedTheme === 'light' ? 'dark' : 'light'
+    setTheme(next)
+    saveTheme(next)
+  }
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-      className="relative"
-    >
+    <Button variant="outline" size="icon" onClick={toggle} className="relative">
       <Icon
         name="moon"
         className="text-ink size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"

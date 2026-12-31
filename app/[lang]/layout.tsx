@@ -9,11 +9,13 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Tektur } from 'next/font/google'
 
 import { BreadcrumbProvider } from '@/components/breadcrumb-provider'
 import { ThemeProvider } from '@/components/theme-provider'
+import { ThemeSync } from '@/components/theme-sync'
 import { Footer } from '@/components/ui/footer'
 import { Header } from '@/components/ui/header'
 import { ScrollToTop } from '@/components/ui/scroll-to-top'
 
 import { BASE_URL, SITE_NAME, TWITTER_HANDLE } from '@/lib/constants'
+import { THEME_INIT_SCRIPT } from '@/lib/preferences'
 import { homeSeo } from '@/lib/seo'
 
 const plexSans = IBM_Plex_Sans({
@@ -117,6 +119,7 @@ export default async function RootLayout({
   return (
     <html lang={validLang} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -132,6 +135,7 @@ export default async function RootLayout({
           defaultTheme="dark"
           disableTransitionOnChange
         >
+          <ThemeSync />
           <BreadcrumbProvider>
             <a
               href="#main-content"
