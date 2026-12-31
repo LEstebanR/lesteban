@@ -2,6 +2,7 @@
 
 import { useLang } from '@/hooks/use-lang'
 
+import { Apps } from '@/components/apps'
 import { Contact } from '@/components/contact'
 import { Experience } from '@/components/experience'
 import { Hero } from '@/components/hero'
@@ -24,6 +25,7 @@ export default function Home() {
       <Hero lang={lang} />
       <Experience />
       <Projects />
+      <Apps />
       <Skills />
       <Contact />
       <ScrollTelemetry />

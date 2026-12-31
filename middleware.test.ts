@@ -24,6 +24,15 @@ describe('getLocale', () => {
     expect(getLocale(headers('fr'))).toBe('en')
   })
 
+  test('prefers the saved language over Accept-Language', () => {
+    expect(getLocale(headers('en-US'), 'es')).toBe('es')
+    expect(getLocale(headers('es-CO'), 'en')).toBe('en')
+  })
+
+  test('ignores an unsupported saved language', () => {
+    expect(getLocale(headers('es-CO'), 'fr')).toBe('es')
+  })
+
   test('returns "en" fallback when header is absent', () => {
     expect(getLocale(headers(null))).toBe('en')
   })
@@ -32,6 +41,7 @@ describe('getLocale', () => {
 describe('isLocalizablePath', () => {
   test('accepts the home page, blog index, and a single post slug', () => {
     expect(isLocalizablePath('/')).toBe(true)
+    expect(isLocalizablePath('/apps')).toBe(true)
     expect(isLocalizablePath('/blog')).toBe(true)
     expect(isLocalizablePath('/blog/first-marathon')).toBe(true)
   })
@@ -41,12 +51,14 @@ describe('isLocalizablePath', () => {
     expect(isLocalizablePath('/fr')).toBe(false)
     expect(isLocalizablePath('/fr/blog')).toBe(false)
     expect(isLocalizablePath('/blog/a/b')).toBe(false)
+    expect(isLocalizablePath('/apps/a')).toBe(false)
     expect(isLocalizablePath('/manifest.webmanifest')).toBe(false)
   })
 
-  test('rejects static files under /blog so cover images are not redirected', () => {
+  test('rejects static files under /blog and /apps so images are not redirected', () => {
     expect(isLocalizablePath('/blog/marathon_image.jpg')).toBe(false)
     expect(isLocalizablePath('/blog/cover.WEBP')).toBe(false)
+    expect(isLocalizablePath('/apps/hoy-tambien-dark.webp')).toBe(false)
   })
 })
 
@@ -57,23 +69,43 @@ describe('middleware', () => {
     })
   }
 
-  test('redirects / to /en with status 301', () => {
+  test('redirects / to /en with status 307', () => {
     const res = middleware(makeRequest('/'))
     expect(res).toBeDefined()
-    expect(res?.status).toBe(301)
+    expect(res?.status).toBe(307)
     expect(res?.headers.get('location')).toContain('/en')
   })
 
-  test('redirects /blog to /en/blog with status 301', () => {
+  test('redirects /blog to /en/blog with status 307', () => {
     const res = middleware(makeRequest('/blog'))
-    expect(res?.status).toBe(301)
+    expect(res?.status).toBe(307)
     expect(res?.headers.get('location')).toContain('/en/blog')
   })
 
   test('redirects /blog/:slug to the localized post', () => {
     const res = middleware(makeRequest('/blog/first-marathon'))
-    expect(res?.status).toBe(301)
+    expect(res?.status).toBe(307)
     expect(res?.headers.get('location')).toContain('/en/blog/first-marathon')
+  })
+
+  test('redirects /apps to the localized page with status 307', () => {
+    const res = middleware(makeRequest('/apps', 'es'))
+    expect(res?.status).toBe(307)
+    expect(res?.headers.get('location')).toBe('http://localhost/es/apps')
+  })
+
+  test('the le_lang cookie decides where bare paths go', () => {
+    const request = makeRequest('/', 'en-US')
+    request.cookies.set('le_lang', 'es')
+    expect(middleware(request)?.headers.get('location')).toBe(
+      'http://localhost/es'
+    )
+  })
+
+  test('the le_lang cookie never overrides the language in the URL', () => {
+    const request = makeRequest('/en')
+    request.cookies.set('le_lang', 'es')
+    expect(middleware(request)).toBeUndefined()
   })
 
   test('does not redirect unknown paths', () => {
@@ -106,7 +138,7 @@ describe('middleware', () => {
 
   test('redirects / to /es when Accept-Language is es', () => {
     const res = middleware(makeRequest('/', 'es'))
-    expect(res?.status).toBe(301)
+    expect(res?.status).toBe(307)
     expect(res?.headers.get('location')).toContain('/es')
   })
 })

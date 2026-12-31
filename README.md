@@ -44,7 +44,7 @@ If you only have five minutes, these are the parts I'm proudest of:
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🎛️ **A design system with a point of view** | "Signal": OKLCH tokens, square corners, Tektur for display and IBM Plex for reading, all in light and dark. Written down in [`DESIGN.md`](DESIGN.md) and followed by every component. No template look: no stock icon set and no fade-in on every block.                                                       |
 | 🌌 **Motion that means something**          | The hero name is scanned in once, and a canvas network of nodes reaches toward the pointer. The experience timeline fills as you scroll, through CSS scroll-driven animations (`animation-timeline`), with a static fallback where they're unsupported. Everything holds still under `prefers-reduced-motion`. |
-| 🌍 **Bilingual by design**                  | `/en` and `/es` share one codebase. Middleware reads `Accept-Language` and sends bare URLs to the right locale with a 301. Pages publish `hreflang` alternates, and unknown paths return a real 404 instead of the home page.                                                                                  |
+| 🌍 **Bilingual by design**                  | `/en` and `/es` share one codebase. Middleware reads the saved language, then `Accept-Language`, and sends bare URLs to the right locale with a 307. Pages publish `hreflang` alternates, and unknown paths return a real 404 instead of the home page.                                                        |
 | ✍️ **A file-based blog**                    | Markdown in [`content/blog/`](content/blog), parsed with `gray-matter` and rendered through remark → rehype, with sanitizing and syntax highlighting. It also ships an RSS feed, `BlogPosting` JSON-LD, and a sitemap. `bun create:post` scaffolds a bilingual post.                                           |
 | 🖼️ **Generated social cards**               | Every page and post gets its own Open Graph image, rendered at build time with Satori in the site's visual language.                                                                                                                                                                                           |
 | ✅ **Quality gates that bite**              | **100% line and function coverage** is enforced in CI. On top of that: Playwright E2E for the home page, blog, i18n and 404s, strict TypeScript, ESLint, Prettier, and pre-commit hooks. There are also security headers (CSP, HSTS) and Vercel Analytics plus Speed Insights.                                 |
@@ -70,8 +70,8 @@ If you only have five minutes, these are the parts I'm proudest of:
 ```mermaid
 flowchart LR
   R["Request /blog/first-marathon"] --> M{"middleware.ts"}
-  M -->|"Accept-Language: es"| ES["301 → /es/blog/first-marathon"]
-  M -->|"default"| EN["301 → /en/blog/first-marathon"]
+  M -->|"Accept-Language: es"| ES["307 → /es/blog/first-marathon"]
+  M -->|"default"| EN["307 → /en/blog/first-marathon"]
   EN --> P["app/[lang]/blog/[name]"]
   MD[("content/blog/en/*.md")] --> L["lib/blog.ts<br/>remark → rehype"]
   L --> P

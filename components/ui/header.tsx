@@ -34,6 +34,8 @@ import { Icon } from '@/components/ui/icon'
 // Removed custom Link; using NextLink for internal navigation
 import { ThemeToggle } from '@/components/ui/theme-toggle'
 
+import { saveLang, saveTheme } from '@/lib/preferences'
+
 // Mobile-only links (preserved previous links)
 const MOBILE_LINKS: {
   icon: React.ReactNode
@@ -94,7 +96,12 @@ export function Header() {
   const pathWithoutLang =
     segments[0] === 'en' || segments[0] === 'es' ? segments.slice(1) : segments
   const isHome = pathWithoutLang.length === 0
+  const chooseTheme = (theme: 'light' | 'dark') => {
+    setTheme(theme)
+    saveTheme(theme)
+  }
   const setLang = (lang: 'en' | 'es') => {
+    saveLang(lang)
     const pathAfterLang =
       pathWithoutLang.length > 0 ? `/${pathWithoutLang.join('/')}` : ''
     const newPathname = `/${lang}${pathAfterLang}`
@@ -121,8 +128,15 @@ export function Header() {
                   ? 'Navegación principal'
                   : 'Main navigation'
               }
-              className="hidden w-1/2 flex-wrap items-center justify-end gap-2 px-1 md:flex md:px-0"
+              className="hidden w-1/2 flex-wrap items-center justify-end gap-6 px-1 md:flex md:px-0"
             >
+              <NextLink
+                href={`/${currentLang}/apps`}
+                data-scramble-host
+                className="text-ink-dim hover:text-signal flex items-center gap-1.5 font-mono text-xs transition-colors"
+              >
+                <ScrambleText text="Apps" duration={350} />
+              </NextLink>
               <NextLink
                 href={`/${currentLang}/blog`}
                 data-scramble-host
@@ -237,16 +251,26 @@ export function Header() {
                         <DropdownMenuSeparator />
                       </>
                     )}
-                    {/* Blog only on home */}
+                    {/* Apps and Blog only on home */}
                     {isHome && (
-                      <DropdownMenuItem asChild>
-                        <NextLink
-                          href={`/${currentLang}/blog`}
-                          className="flex items-center gap-2"
-                        >
-                          Blog
-                        </NextLink>
-                      </DropdownMenuItem>
+                      <>
+                        <DropdownMenuItem asChild>
+                          <NextLink
+                            href={`/${currentLang}/apps`}
+                            className="flex items-center gap-2"
+                          >
+                            Apps
+                          </NextLink>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <NextLink
+                            href={`/${currentLang}/blog`}
+                            className="flex items-center gap-2"
+                          >
+                            Blog
+                          </NextLink>
+                        </DropdownMenuItem>
+                      </>
                     )}
                     {/* External links always */}
                     {MOBILE_LINKS.map((link) => (
@@ -265,11 +289,11 @@ export function Header() {
                   </>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => setTheme('dark')}>
+                <DropdownMenuItem onSelect={() => chooseTheme('dark')}>
                   <Icon name="moon" />
                   {dictionary['theme-dark']}
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setTheme('light')}>
+                <DropdownMenuItem onSelect={() => chooseTheme('light')}>
                   <Icon name="sun" />
                   {dictionary['theme-light']}
                 </DropdownMenuItem>
