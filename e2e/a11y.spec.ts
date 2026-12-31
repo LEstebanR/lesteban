@@ -71,7 +71,7 @@ test.describe('Mobile menu', () => {
     await trigger.focus()
     await page.keyboard.press('Enter')
     await expect(page.getByRole('menu')).toBeVisible()
-    await expect(page.getByRole('menuitem', { name: 'Oscuro' })).toBeVisible()
+    await expect(page.getByRole('menuitem', { name: 'Claro' })).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.getByRole('menu')).toBeHidden()
     await expect(trigger).toBeFocused()
