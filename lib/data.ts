@@ -15,7 +15,8 @@ export type App = {
   description: 'hoy-tambien-description'
   /** Origin of the app; links append the page language (`/es`, `/en`). */
   url: string
-  image: { light: string; dark: string }
+  /** Screenshot path, completed with `-{lang}-{theme}.webp`. */
+  image: string
 }
 
 export type Skills = {
@@ -30,10 +31,7 @@ export const APPS: App[] = [
     name: 'Hoy también',
     description: 'hoy-tambien-description',
     url: 'https://habitos.lesteban.dev',
-    image: {
-      light: '/apps/hoy-tambien-light.webp',
-      dark: '/apps/hoy-tambien-dark.webp',
-    },
+    image: '/apps/hoy-tambien',
   },
 ]
 

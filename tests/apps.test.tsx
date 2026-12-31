@@ -73,11 +73,19 @@ describe('AppCard', () => {
     }
   })
 
-  test('shows both theme screenshots only as a preview', () => {
+  test('previews both themes, in the language of the page', () => {
+    state.pathname = '/es/apps'
     const { container, rerender } = render(<AppCard app={APPS[0]} />)
     expect(container.querySelectorAll('img')).toHaveLength(0)
     rerender(<AppCard app={APPS[0]} preview />)
-    expect(container.querySelectorAll('img')).toHaveLength(2)
+    expect(
+      Array.from(container.querySelectorAll('img'), (img) =>
+        img.getAttribute('src')
+      )
+    ).toEqual([
+      '/apps/hoy-tambien-es-light.webp',
+      '/apps/hoy-tambien-es-dark.webp',
+    ])
     expect(screen.getByRole('heading', { level: 2 })).toBeDefined()
   })
 })

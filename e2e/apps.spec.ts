@@ -14,7 +14,14 @@ for (const [lang, open] of [
       `https://habitos.lesteban.dev/${lang}`
     )
     // One screenshot per theme, only the current one visible
-    await expect(page.locator('main img:visible')).toHaveCount(1)
+    const screenshot = page.locator('main img:visible')
+    await expect(screenshot).toHaveCount(1)
+    await expect(screenshot).toHaveJSProperty('complete', true)
+    await expect(screenshot).not.toHaveJSProperty('naturalWidth', 0)
+    await expect(screenshot).toHaveAttribute(
+      'src',
+      new RegExp(`hoy-tambien-${lang}-dark`)
+    )
 
     const base = 'https://www.lesteban.dev'
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(

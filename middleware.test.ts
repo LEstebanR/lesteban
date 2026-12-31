@@ -58,7 +58,7 @@ describe('isLocalizablePath', () => {
   test('rejects static files under /blog and /apps so images are not redirected', () => {
     expect(isLocalizablePath('/blog/marathon_image.jpg')).toBe(false)
     expect(isLocalizablePath('/blog/cover.WEBP')).toBe(false)
-    expect(isLocalizablePath('/apps/hoy-tambien-dark.webp')).toBe(false)
+    expect(isLocalizablePath('/apps/hoy-tambien-es-dark.webp')).toBe(false)
   })
 })
 

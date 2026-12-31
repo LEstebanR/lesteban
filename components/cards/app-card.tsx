@@ -33,14 +33,14 @@ export function AppCard({
         <div className="border-rule relative aspect-[4/3] w-full overflow-hidden border-b sm:aspect-[1264/410]">
           {/* Only the visible one loads: next/image is lazy and the other is display: none */}
           <Image
-            src={app.image.light}
+            src={`${app.image}-${lang}-light.webp`}
             alt=""
             fill
             className="object-cover object-left dark:hidden"
             sizes="(max-width: 640px) 250vw, 1088px"
           />
           <Image
-            src={app.image.dark}
+            src={`${app.image}-${lang}-dark.webp`}
             alt=""
             fill
             className="hidden object-cover object-left dark:block"
