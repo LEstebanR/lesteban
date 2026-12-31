@@ -27,7 +27,7 @@ export function isLocalizablePath(pathname: string): boolean {
   // served as-is; post slugs never contain a file extension.
   if (/\.[a-z0-9]+$/i.test(pathname)) return false
   const parts = pathname.split('/').filter(Boolean)
-  if (parts[0] === 'apps') return parts.length === 1
+  if (parts[0] === 'apps' || parts[0] === 'projects') return parts.length === 1
   if (parts[0] !== 'blog') return false
   return parts.length === 1 || parts.length === 2
 }
@@ -55,5 +55,5 @@ export const config = {
   // Only known unprefixed routes. A catch-all matcher would send unknown
   // paths (and unsupported locales) to /en/..., which the [lang] page then
   // rendered as the homepage.
-  matcher: ['/', '/apps', '/blog', '/blog/:path*'],
+  matcher: ['/', '/projects', '/apps', '/blog', '/blog/:path*'],
 }

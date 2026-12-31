@@ -42,6 +42,7 @@ describe('isLocalizablePath', () => {
   test('accepts the home page, blog index, and a single post slug', () => {
     expect(isLocalizablePath('/')).toBe(true)
     expect(isLocalizablePath('/apps')).toBe(true)
+    expect(isLocalizablePath('/projects')).toBe(true)
     expect(isLocalizablePath('/blog')).toBe(true)
     expect(isLocalizablePath('/blog/first-marathon')).toBe(true)
   })
@@ -52,6 +53,7 @@ describe('isLocalizablePath', () => {
     expect(isLocalizablePath('/fr/blog')).toBe(false)
     expect(isLocalizablePath('/blog/a/b')).toBe(false)
     expect(isLocalizablePath('/apps/a')).toBe(false)
+    expect(isLocalizablePath('/projects/a')).toBe(false)
     expect(isLocalizablePath('/manifest.webmanifest')).toBe(false)
   })
 
@@ -88,10 +90,12 @@ describe('middleware', () => {
     expect(res?.headers.get('location')).toContain('/en/blog/first-marathon')
   })
 
-  test('redirects /apps to the localized page with status 307', () => {
-    const res = middleware(makeRequest('/apps', 'es'))
-    expect(res?.status).toBe(307)
-    expect(res?.headers.get('location')).toBe('http://localhost/es/apps')
+  test('redirects /projects and /apps to the localized page with status 307', () => {
+    for (const path of ['/projects', '/apps']) {
+      const res = middleware(makeRequest(path, 'es'))
+      expect(res?.status).toBe(307)
+      expect(res?.headers.get('location')).toBe(`http://localhost/es${path}`)
+    }
   })
 
   test('the le_lang cookie decides where bare paths go', () => {

@@ -7,6 +7,8 @@ export type Project = {
   stack: string[]
   link?: string
   repo?: string
+  /** Screenshot shown on /projects. */
+  image: string
 }
 
 export type App = {
@@ -78,6 +80,7 @@ export const EXPERIENCE: Record<string, ExperienceType> = {
   },
 }
 
+/** Most important first: the home page only shows the first four. */
 export const PROJECTS: Project[] = [
   {
     name: 'conexory',
@@ -85,6 +88,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Tailwind', 'Prisma', 'Neon'],
     link: 'https://conexory.com',
     repo: 'https://github.com/LEstebanR/conexory',
+    image: '/projects/conexory.webp',
   },
   {
     name: 'lesfin',
@@ -92,6 +96,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Tailwind', 'Prisma', 'Neon'],
     link: 'https://www.lesfin.app',
     repo: 'https://github.com/LEstebanR/lesfin',
+    image: '/projects/lesfin.webp',
   },
   {
     name: 'roadmapcol',
@@ -99,6 +104,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'Tailwind', 'Shadcn'],
     link: 'https://roadmapcol.com/',
     repo: 'https://github.com/LEstebanR/roadmapcol',
+    image: '/projects/roadmapcol.webp',
   },
   {
     name: 'usechangelog',
@@ -106,8 +112,11 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Tailwind', 'Drizzle', 'Neon'],
     link: 'https://www.usechangelog.com',
     repo: 'https://github.com/LEstebanR/usechangelog',
+    image: '/projects/usechangelog.webp',
   },
 ]
+
+export const FEATURED_PROJECTS = PROJECTS.slice(0, 4)
 
 export const SKILLS: Skills = {
   frontend: ['React', 'Next', 'Tailwind'],
