@@ -17,7 +17,7 @@ export function Apps() {
       <SectionHeading>{dictionary['apps']}</SectionHeading>
       <div className="flex flex-col gap-6">
         {APPS.map((app) => (
-          <AppCard key={app.name} app={app} />
+          <AppCard key={app.url} app={app} />
         ))}
       </div>
       <div className="text-ink-dim self-start text-sm">

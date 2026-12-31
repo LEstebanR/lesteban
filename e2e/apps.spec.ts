@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 for (const [lang, open] of [
-  ['en', 'Open Hoy también'],
+  ['en', 'Open Today too'],
   ['es', 'Abrir Hoy también'],
 ] as const) {
   test(`/${lang}/apps links to the app in the same language`, async ({

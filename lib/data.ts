@@ -10,8 +10,8 @@ export type Project = {
 }
 
 export type App = {
-  /** Brand name, not translated. */
-  name: string
+  /** Brand name in each language. */
+  name: { en: string; es: string }
   description: 'hoy-tambien-description'
   /** Origin of the app; links append the page language (`/es`, `/en`). */
   url: string
@@ -28,7 +28,7 @@ export type Skills = {
 
 export const APPS: App[] = [
   {
-    name: 'Hoy también',
+    name: { en: 'Today too', es: 'Hoy también' },
     description: 'hoy-tambien-description',
     url: 'https://habitos.lesteban.dev',
     image: '/apps/hoy-tambien',

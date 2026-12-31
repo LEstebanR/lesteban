@@ -50,7 +50,7 @@ describe('Apps', () => {
   test('lists the app and links to the apps page', () => {
     render(<Apps />)
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Hoy también' })
+      screen.getByRole('heading', { level: 3, name: 'Today too' })
     ).toBeDefined()
     expect(screen.getByText('A paper-style sheet')).toBeDefined()
     const all = screen.getByRole('link', { name: 'Go to the apps page' })
@@ -60,14 +60,15 @@ describe('Apps', () => {
 })
 
 describe('AppCard', () => {
-  test('opens the app in the language of the page', () => {
-    for (const lang of ['en', 'es']) {
+  test('names and opens the app in the language of the page', () => {
+    for (const [lang, name] of [
+      ['en', 'Today too'],
+      ['es', 'Hoy también'],
+    ]) {
       state.pathname = `/${lang}/apps`
       render(<AppCard app={APPS[0]} />)
       expect(
-        screen
-          .getByRole('link', { name: 'Open Hoy también' })
-          .getAttribute('href')
+        screen.getByRole('link', { name: `Open ${name}` }).getAttribute('href')
       ).toBe(`https://habitos.lesteban.dev/${lang}`)
       cleanup()
     }

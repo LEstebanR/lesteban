@@ -51,7 +51,7 @@ export function AppCard({
       <div className="flex flex-col gap-5 p-6 md:flex-row md:items-end md:justify-between md:gap-16">
         <div className="flex flex-col gap-3">
           <Heading className="font-heading text-2xl font-semibold tracking-tight">
-            <ScrambleText text={app.name} duration={500} />
+            <ScrambleText text={app.name[lang]} duration={500} />
           </Heading>
           <p className="text-ink/75 max-w-xl leading-relaxed text-pretty">
             {dictionary[app.description]}
@@ -64,7 +64,7 @@ export function AppCard({
             withIcon={true}
             icon={<Icon name="arrow-up-right" />}
           >
-            {`${dictionary['open-app']} ${app.name}`}
+            {`${dictionary['open-app']} ${app.name[lang]}`}
           </Link>
         </div>
       </div>

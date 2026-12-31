@@ -68,7 +68,7 @@ export default async function AppsPage({ params }: PageParams) {
 
       <div className="flex flex-col gap-6">
         {APPS.map((app) => (
-          <AppCard key={app.name} app={app} preview />
+          <AppCard key={app.url} app={app} preview />
         ))}
       </div>
     </div>
