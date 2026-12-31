@@ -106,15 +106,23 @@ test.describe('Shared language', () => {
 test.describe('Mobile menu', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
-  test('saves theme and language', async ({ page }) => {
+  test('offers only the inactive theme and language, and saves them', async ({
+    page,
+  }) => {
+    const item = (name: string) => page.getByRole('menuitem', { name })
     await page.goto('/en')
     await page.getByRole('button', { name: 'Menu' }).click()
-    await page.getByRole('menuitem', { name: 'Light' }).click()
+    await expect(item('Light')).toBeVisible()
+    await expect(item('Dark')).toHaveCount(0)
+    await expect(item('English')).toHaveCount(0)
+    await item('Light').click()
     await expect(html(page)).toHaveClass(/light/)
     expect((await cookie(page, 'le_theme'))?.value).toBe('light')
 
     await page.getByRole('button', { name: 'Menu' }).click()
-    await page.getByRole('menuitem', { name: 'Español' }).click()
+    await expect(item('Dark')).toBeVisible()
+    await expect(item('Light')).toHaveCount(0)
+    await item('Español').click()
     await expect(page).toHaveURL('/es')
     expect((await cookie(page, 'le_lang'))?.value).toBe('es')
     await expect(html(page)).toHaveClass(/light/)

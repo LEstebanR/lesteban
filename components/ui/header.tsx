@@ -83,7 +83,7 @@ const MOBILE_LINKS: {
 
 // HeaderLink type removed; no longer mapping links
 export function Header() {
-  const { setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const router = useRouter()
   const pathname = usePathname()
   const { customBreadcrumbs } = useBreadcrumb()
@@ -297,21 +297,27 @@ export function Header() {
                   </>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => chooseTheme('dark')}>
-                  <Icon name="moon" />
-                  {dictionary['theme-dark']}
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => chooseTheme('light')}>
-                  <Icon name="sun" />
-                  {dictionary['theme-light']}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem lang="en" onSelect={() => setLang('en')}>
-                  English
-                </DropdownMenuItem>
-                <DropdownMenuItem lang="es" onSelect={() => setLang('es')}>
-                  Español
-                </DropdownMenuItem>
+                {/* Only the theme and language that are not active */}
+                {resolvedTheme === 'dark' ? (
+                  <DropdownMenuItem onSelect={() => chooseTheme('light')}>
+                    <Icon name="sun" />
+                    {dictionary['theme-light']}
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem onSelect={() => chooseTheme('dark')}>
+                    <Icon name="moon" />
+                    {dictionary['theme-dark']}
+                  </DropdownMenuItem>
+                )}
+                {currentLang === 'en' ? (
+                  <DropdownMenuItem lang="es" onSelect={() => setLang('es')}>
+                    Español
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem lang="en" onSelect={() => setLang('en')}>
+                    English
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
