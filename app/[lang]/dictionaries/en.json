@@ -1,5 +1,7 @@
 {
   "projects": "Projects",
+  "projects-description": "Web products built by Luis Esteban Ramirez, with source code and live demos.",
+  "all-projects": "Go to the projects page",
   "contact": "Contact",
   "contact-lead": "Have a product idea, a role to fill, or just want to talk shop? Send me a note and let's talk.",
   "contact-cta": "Send an email",

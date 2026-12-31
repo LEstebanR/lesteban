@@ -84,7 +84,8 @@ There's no database: content and translations live in the repo, and every page i
 ```
 app/
   [lang]/               Every page lives under a locale (en, es)
-    page.tsx            Home: hero, experience, projects, skills, contact
+    page.tsx            Home: hero, experience, projects, apps, skills, contact
+    projects/, apps/    Every project and app, with screenshots
     blog/               Blog index and post pages, each with its own OG image
     dictionaries/       UI strings: en.json, es.json
   feed.xml/             RSS feed

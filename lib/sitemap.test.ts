@@ -71,13 +71,15 @@ describe('buildSitemap', () => {
     expect(postEs?.alternates?.languages?.en).toBe(`${EN}/blog/first-marathon`)
     expect(postEs?.alternates?.languages?.es).toBe(`${ES}/blog/first-marathon`)
 
-    const apps = byUrl.get(`${ES}/apps`)
-    expect(apps?.lastModified).toBeUndefined()
-    expect(apps?.alternates?.languages).toEqual({
-      es: `${ES}/apps`,
-      en: `${EN}/apps`,
-      'x-default': `${EN}/apps`,
-    })
+    for (const section of ['projects', 'apps']) {
+      const entry = byUrl.get(`${ES}/${section}`)
+      expect(entry?.lastModified).toBeUndefined()
+      expect(entry?.alternates?.languages).toEqual({
+        es: `${ES}/${section}`,
+        en: `${EN}/${section}`,
+        'x-default': `${EN}/${section}`,
+      })
+    }
 
     const blog = byUrl.get(`${EN}/blog`)
     expect(blog?.lastModified).toEqual(new Date('2025-11-01'))

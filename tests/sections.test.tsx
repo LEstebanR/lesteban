@@ -91,6 +91,7 @@ const MOCK_DICT: Record<string, string> = {
   'programing-languages': 'Programming Languages',
   // Projects
   projects: 'Projects',
+  'all-projects': 'Go to the projects page',
   roadmapcol: 'Roadmapcol',
   'roadmapcol-description': 'A platform for Colombia',
   conexory: 'Conexory',
@@ -126,6 +127,7 @@ const { Experience } = await import('@/components/experience')
 const { Skills } = await import('@/components/skills')
 const { Projects } = await import('@/components/projects')
 const { Contact } = await import('@/components/contact')
+const { PROJECTS } = await import('@/lib/data')
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
@@ -264,6 +266,18 @@ describe('Projects', () => {
     expect(screen.getByText('LESFin')).toBeDefined()
     expect(screen.getByText('Roadmapcol')).toBeDefined()
     expect(screen.getByText('UseChangelog')).toBeDefined()
+  })
+
+  test('shows the first four projects and links to the projects page', () => {
+    render(<Projects />)
+    expect(
+      screen
+        .getAllByRole('heading', { level: 3 })
+        .map((heading) => heading.textContent)
+    ).toEqual(PROJECTS.slice(0, 4).map(({ name }) => MOCK_DICT[name]))
+    const all = screen.getByRole('link', { name: 'Go to the projects page' })
+    expect(all.getAttribute('href')).toBe('/en/projects')
+    expect(all.getAttribute('target')).toBe('_self')
   })
 
   test('renders stack badges for each project', () => {

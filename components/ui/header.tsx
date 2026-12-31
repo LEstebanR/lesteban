@@ -96,6 +96,11 @@ export function Header() {
   const pathWithoutLang =
     segments[0] === 'en' || segments[0] === 'es' ? segments.slice(1) : segments
   const isHome = pathWithoutLang.length === 0
+  const segmentLabel = (seg: string) =>
+    customBreadcrumbs[seg] ||
+    (seg === 'projects'
+      ? dictionary['projects']
+      : seg.replace(/[-_]/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()))
   const chooseTheme = (theme: 'light' | 'dark') => {
     setTheme(theme)
     saveTheme(theme)
@@ -131,6 +136,13 @@ export function Header() {
               className="hidden w-1/2 flex-wrap items-center justify-end gap-6 px-1 md:flex md:px-0"
             >
               <NextLink
+                href={`/${currentLang}/projects`}
+                data-scramble-host
+                className="text-ink-dim hover:text-signal flex items-center gap-1.5 font-mono text-xs transition-colors"
+              >
+                <ScrambleText text={dictionary['projects']} duration={350} />
+              </NextLink>
+              <NextLink
                 href={`/${currentLang}/apps`}
                 data-scramble-host
                 className="text-ink-dim hover:text-signal flex items-center gap-1.5 font-mono text-xs transition-colors"
@@ -161,13 +173,7 @@ export function Header() {
                     const href =
                       `/${currentLang}/` +
                       pathWithoutLang.slice(0, idx + 1).join('/')
-                    // Check if there's a custom breadcrumb title for this segment
-                    const customTitle = customBreadcrumbs[seg]
-                    const label =
-                      customTitle ||
-                      seg
-                        .replace(/[-_]/g, ' ')
-                        .replace(/\b\w/g, (m) => m.toUpperCase())
+                    const label = segmentLabel(seg)
                     const isLast = idx === pathWithoutLang.length - 1
                     return (
                       <React.Fragment key={href}>
@@ -217,13 +223,7 @@ export function Header() {
                           const href =
                             `/${currentLang}/` +
                             pathWithoutLang.slice(0, idx + 1).join('/')
-                          // Check if there's a custom breadcrumb title for this segment
-                          const customTitle = customBreadcrumbs[seg]
-                          const label =
-                            customTitle ||
-                            seg
-                              .replace(/[-_]/g, ' ')
-                              .replace(/\b\w/g, (m) => m.toUpperCase())
+                          const label = segmentLabel(seg)
                           const isLast = idx === pathWithoutLang.length - 1
                           return (
                             <DropdownMenuItem
@@ -251,9 +251,17 @@ export function Header() {
                         <DropdownMenuSeparator />
                       </>
                     )}
-                    {/* Apps and Blog only on home */}
+                    {/* Projects, Apps and Blog only on home */}
                     {isHome && (
                       <>
+                        <DropdownMenuItem asChild>
+                          <NextLink
+                            href={`/${currentLang}/projects`}
+                            className="flex items-center gap-2"
+                          >
+                            {dictionary['projects']}
+                          </NextLink>
+                        </DropdownMenuItem>
                         <DropdownMenuItem asChild>
                           <NextLink
                             href={`/${currentLang}/apps`}

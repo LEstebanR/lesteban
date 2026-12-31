@@ -126,6 +126,7 @@ describe('ProjectCard', () => {
     stack: ['Next.js', 'Tailwind'],
     link: 'https://roadmapcol.com',
     repo: 'https://github.com/LEstebanR/roadmapcol',
+    image: '/projects/roadmapcol.webp',
   }
 
   test('renders the translated project name', () => {
@@ -137,6 +138,17 @@ describe('ProjectCard', () => {
     render(<ProjectCard project={project} />)
     expect(screen.getByText('Next.js')).toBeDefined()
     expect(screen.getByText('Tailwind')).toBeDefined()
+  })
+
+  test('preview adds the screenshot and raises the heading level', () => {
+    const { container, rerender } = render(<ProjectCard project={project} />)
+    const screenshot = () =>
+      container.querySelector('img[src="/projects/roadmapcol.webp"]')
+    expect(screenshot()).toBeNull()
+    expect(screen.getByRole('heading', { level: 3 })).toBeDefined()
+    rerender(<ProjectCard project={project} preview />)
+    expect(screenshot()?.getAttribute('alt')).toBe('')
+    expect(screen.getByRole('heading', { level: 2 })).toBeDefined()
   })
 
   test('shows repo link when repo is defined', () => {
