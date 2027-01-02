@@ -1,21 +1,21 @@
 ---
-title: 'Cómo ser constante con tus hábitos: lecciones de una maratón'
+title: 'Cómo ser constante con tus hábitos aunque no tengas ganas'
 short_title: 'Constancia y hábitos'
 url: 'how-to-stay-consistent-with-habits'
 date: '2027-01-02'
-description: 'Cinco ideas para ser constante aunque no tengas ganas, sacadas de preparar 42 kilómetros y de construir mi propia app de hábitos.'
+description: 'Cinco ideas para sostener un hábito: qué escribir, por dónde empezar, cuándo descansar y qué hacer el día que fallas.'
 image: '/blog/habits-es.jpg'
 image_position: '50% 100%'
 tags: ['hábitos', 'constancia']
 ---
 
-**Para ser constante, decide con anticipación qué día vas a hacerlo, empieza con una versión que quepa en un mal día y lleva la cuenta donde puedas verla.** Las ganas ayudan, pero no alcanzan para sostener meses de trabajo.
+**Para ser constante, decide con anticipación qué día vas a hacerlo, empieza con una versión que quepa en un mal día y lleva la cuenta donde puedas verla.** Las ganas ayudan a empezar, pero cambian de un día para otro.
 
-Lo comprobé preparando [mi primera maratón](/es/blog/first-marathon). Venía de un par de años sedentarios, en noviembre de 2024 decidí correr la de Medellín y en septiembre de 2025 crucé la meta. Ese mismo mes empecé a programar una app para llevar hábitos. Estas son las cinco ideas que comparten las dos cosas.
+Por eso conviene armar el hábito pensando en los días en que no las tienes. Estas cinco ideas sirven para leer, entrenar, estudiar un idioma o lo que quieras sostener.
 
 ## 1. Cambia la meta por algo que puedas hacer el martes
 
-«Correr una maratón» no se puede hacer un martes. «Correr 30 minutos antes de trabajar», sí. La meta sirve para elegir el camino, y el hábito es lo que de verdad aparece en tu día.
+«Estar más sano» no se puede hacer un martes. «Caminar 20 minutos después de almorzar», sí. La meta sirve para elegir el camino, y el hábito es lo que de verdad aparece en tu día.
 
 Toma lo que quieres lograr y escríbelo con una acción, un momento y una cantidad:
 
@@ -27,19 +27,19 @@ Si no sabes por dónde empezar, aquí hay una lista de [ejemplos de hábitos](ht
 
 ## 2. Empieza más pequeño de lo que te gustaría
 
-Nadie empieza a prepararse corriendo 42 kilómetros. Se empieza con distancias que dan un poco de pena contar, y la distancia crece después.
+Los primeros días sobra entusiasmo y es fácil prometer una hora diaria. El problema llega la semana en que duermes mal o se alarga el trabajo.
 
-Con cualquier hábito pasa igual. Define una versión mínima para los días malos: dos páginas, cinco minutos, una vuelta a la manzana. Ese mínimo mantiene vivo el hábito cuando el día se complica.
+Define una versión mínima para esos días: dos páginas, cinco minutos, una vuelta a la manzana. Si un día puedes hacer más, hazlo, pero la meta sigue siendo la pequeña. Ese mínimo mantiene vivo el hábito cuando el día se complica.
 
 ## 3. El descanso también es parte del plan
 
-Un plan para correr incluye días sin correr, y descansar esos días es cumplirlo. En cambio, a muchos hábitos les ponemos «todos los días» sin pensarlo, y el primer domingo libre ya se siente como un fracaso.
+No todos los hábitos son diarios. A muchos les ponemos «todos los días» sin pensarlo, y el primer domingo libre ya se siente como un fracaso.
 
 Si quieres entrenar tres veces por semana, tu meta es tres. Cuenta semanas cumplidas en lugar de días seguidos.
 
 ## 4. Un mal día no borra los anteriores
 
-Saltarse un entrenamiento no deshace los meses que ya llevas. Con los hábitos hay evidencia parecida: en un estudio de University College London, fallar una vez [no afectó de forma importante](https://doi.org/10.1002/ejsp.674) la formación del hábito.
+Fallar un día se siente como volver a cero, pero no lo es. En un estudio de University College London, saltarse una oportunidad [no afectó de forma importante](https://doi.org/10.1002/ejsp.674) la formación del hábito.
 
 El mismo estudio encontró que volverse automático toma [unos 66 días, con un rango de 18 a 254](https://habitos.lesteban.dev/es/blog/cuantos-dias-se-tarda-en-formar-un-habito). Así que ten paciencia: si en la tercera semana todavía te cuesta, vas bien.
 
@@ -47,7 +47,7 @@ Lo que importa es volver pronto. Si ya llevas varios días por fuera, esta guía
 
 ## 5. Lleva la cuenta donde la veas
 
-El esfuerzo de un solo día casi no se nota. El de cuatro meses sí, pero solo si queda registrado en alguna parte. Una hoja con equis te muestra lo que la memoria olvida: cuántas veces sí lo hiciste.
+El esfuerzo de un solo día casi no se nota. El de varios meses sí, pero solo si queda registrado en alguna parte. Una hoja con equis te muestra lo que la memoria olvida: cuántas veces sí lo hiciste.
 
 ![Planilla de Hoy también con los hábitos en filas, los días en columnas y una equis por cada día cumplido](/blog/habits-es.jpg)
 
@@ -62,4 +62,4 @@ Si prefieres el papel de verdad, también hay una [plantilla de hábitos para im
 3. Hazlo hoy, aunque sea en esa versión.
 4. Márcalo.
 
-Mañana, lo mismo. Una maratón se corre mucho antes del día de la carrera, y casi todo lo que vale la pena se construye así.
+Mañana, lo mismo. Si se te olvida o no puedes, vuelve al día siguiente y sigue.
