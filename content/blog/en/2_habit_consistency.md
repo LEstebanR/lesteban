@@ -1,21 +1,21 @@
 ---
-title: 'How to stay consistent with habits: lessons from a marathon'
+title: 'How to stay consistent with habits when you don’t feel like it'
 short_title: 'Consistency and habits'
 url: 'how-to-stay-consistent-with-habits'
 date: '2027-01-02'
-description: 'Five ideas for staying consistent when you don’t feel like it, from training for 42 kilometers and building my own habit tracker.'
+description: 'Five ideas for keeping a habit going: what to write down, where to start, when to rest and what to do on the day you miss.'
 image: '/blog/habits-en.jpg'
 image_position: '50% 100%'
 tags: ['habits', 'consistency']
 ---
 
-**To stay consistent, decide ahead of time which day you'll do it, start with a version that fits into a bad day, and keep count somewhere you can see it.** Motivation helps, but it won't carry you through months of work.
+**To stay consistent, decide ahead of time which day you'll do it, start with a version that fits into a bad day, and keep count somewhere you can see it.** Motivation helps you start, but it changes from one day to the next.
 
-I saw this firsthand while training for [my first marathon](/en/blog/first-marathon). I was coming off a couple of sedentary years, in November 2024 I decided to run the one in Medellín, and in September 2025 I crossed the finish line. That same month I started coding an app to track habits. These are the five ideas the two have in common.
+So it's worth designing the habit for the days when you don't have any. These five ideas work for reading, working out, learning a language or anything else you want to keep up.
 
 ## 1. Trade the goal for something you can do on Tuesday
 
-You can't "run a marathon" on a Tuesday. You can "run for 30 minutes before work". The goal helps you pick the path, and the habit is what actually shows up in your day.
+You can't "be healthier" on a Tuesday. You can "walk for 20 minutes after lunch". The goal helps you pick the path, and the habit is what actually shows up in your day.
 
 Take what you want to achieve and write it down with an action, a moment and an amount:
 
@@ -27,19 +27,19 @@ If you don't know where to start, here's a list of [habits to track](https://hab
 
 ## 2. Start smaller than you'd like
 
-Nobody starts training by running 42 kilometers. You start with distances you're a little embarrassed to mention, and the distance grows later.
+In the first few days you have enthusiasm to spare, and it's easy to promise an hour a day. The trouble comes the week you sleep badly or work runs late.
 
-Any habit works the same way. Set a minimum version for bad days: two pages, five minutes, one lap around the block. That minimum keeps the habit alive when the day gets messy.
+Set a minimum version for those days: two pages, five minutes, one lap around the block. If you can do more one day, do it, but the goal stays small. That minimum keeps the habit alive when the day gets messy.
 
 ## 3. Rest is part of the plan
 
-A running plan includes days without running, and resting on those days is following it. Yet we set many habits to "every day" without thinking, and the first Sunday off already feels like failure.
+Not every habit is daily. We set many of them to "every day" without thinking, and the first Sunday off already feels like failure.
 
 If you want to work out three times a week, your goal is three. Count the weeks you hit it instead of days in a row.
 
 ## 4. A bad day doesn't erase the good ones
 
-Skipping one workout doesn't undo the months behind you. There's similar evidence for habits: in a University College London study, missing one opportunity [didn't materially affect](https://doi.org/10.1002/ejsp.674) habit formation.
+Missing a day feels like going back to zero, but it isn't. In a University College London study, missing one opportunity [didn't materially affect](https://doi.org/10.1002/ejsp.674) habit formation.
 
 The same study found that it takes [about 66 days, with a range of 18 to 254](https://habitos.lesteban.dev/en/blog/how-long-does-it-take-to-form-a-habit), for a habit to become automatic. So be patient: if it's still hard in week three, you're doing fine.
 
@@ -47,7 +47,7 @@ What matters is coming back soon. If you've already been away for a while, this 
 
 ## 5. Keep count where you can see it
 
-You can barely notice one day of effort. You can notice four months of it, but only if it's written down somewhere. A sheet full of X's shows you what memory forgets: how many times you did do it.
+You can barely notice one day of effort. You can notice several months of it, but only if it's written down somewhere. A sheet full of X's shows you what memory forgets: how many times you did do it.
 
 ![The Today too sheet, with habits in rows, days in columns and an X for every day completed](/blog/habits-en.jpg)
 
@@ -62,4 +62,4 @@ If you'd rather use real paper, there's also a [printable habit tracker](https:/
 3. Do it today, even if it's that version.
 4. Mark it.
 
-Tomorrow, do the same. A marathon is run long before race day, and almost everything worthwhile is built that way.
+Tomorrow, do the same. If you forget or can't, come back the next day and keep going.
