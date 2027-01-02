@@ -28,6 +28,13 @@ describe('spanish copy', () => {
     expect(es['hero-role'].toLowerCase()).not.toContain('frontend')
     expect(es['hero-role'].toLowerCase()).not.toContain('indie')
     expect(es['product-engineer']).toBe('Ingeniero de producto')
+    expect(es['frontend-developer']).toBe('Desarrollador frontend')
+    expect(es['frontend-developer-freelance']).toBe(
+      'Desarrollador frontend freelance'
+    )
+    expect(es['fullstack-developer']).toBe('Desarrollador fullstack')
+    expect(es['frontend-development']).toBe('Desarrollo frontend')
+    expect(es['backend-development']).toBe('Desarrollo backend')
     expect(es.email).toBe('Correo')
     expect(es.hello).toBe('Hola, soy')
     const prose = (Object.keys(es) as (keyof typeof es)[])
@@ -37,6 +44,5 @@ describe('spanish copy', () => {
     expect(prose).not.toMatch(
       /Product Engineer|indie hacker|full-stack|Changelog|widget/i
     )
-    expect(prose).not.toMatch(/\bfrontend\b/i)
   })
 })
