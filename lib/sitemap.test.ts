@@ -82,7 +82,7 @@ describe('buildSitemap', () => {
     }
 
     const blog = byUrl.get(`${EN}/blog`)
-    expect(blog?.lastModified).toEqual(new Date('2025-11-01'))
+    expect(blog?.lastModified).toEqual(new Date('2027-01-02'))
     expect(blog?.alternates?.languages?.es).toBe(`${ES}/blog`)
   })
 })

@@ -82,7 +82,7 @@ test('blog cards are reachable and announce their title once', async ({
   page,
 }) => {
   await page.goto('/en/blog')
-  const card = page.locator('main a[href^="/en/blog/"]').first()
+  const card = page.locator('main a[href="/en/blog/first-marathon"]')
   await card.focus()
   await expect(card).toBeFocused()
   await expect(card.locator('img')).toHaveAttribute('alt', '')
