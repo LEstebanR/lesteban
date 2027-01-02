@@ -153,7 +153,7 @@ export default async function RootLayout({
                 <Analytics />
               </main>
             </div>
-            <Footer />
+            <Footer builtYear={new Date().getFullYear()} />
             <ScrollToTop />
           </BreadcrumbProvider>
         </ThemeProvider>
