@@ -71,9 +71,9 @@ export default async function BlogPage({ params }: PageParams) {
           <p>{dictionary['no-posts']}</p>
         </div>
       ) : (
-        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {posts.map((post) => (
-            <BlogCard key={post.url} post={post} />
+            <BlogCard key={post.url} post={post} heading="h2" />
           ))}
         </div>
       )}

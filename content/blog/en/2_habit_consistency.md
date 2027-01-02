@@ -4,8 +4,8 @@ short_title: 'Consistency and habits'
 url: 'how-to-stay-consistent-with-habits'
 date: '2027-01-02'
 description: 'Five ideas for keeping a habit going: what to write down, where to start, when to rest and what to do on the day you miss.'
-image: '/blog/habits-en.jpg'
-image_position: '50% 100%'
+image: '/blog/habits.jpg'
+image_position: '62% 50%'
 tags: ['habits', 'consistency']
 ---
 
@@ -49,7 +49,7 @@ What matters is coming back soon. If you've already been away for a while, this 
 
 You can barely notice one day of effort. You can notice several months of it, but only if it's written down somewhere. A sheet full of X's shows you what memory forgets: how many times you did do it.
 
-![The Today too sheet, with habits in rows, days in columns and an X for every day completed](/blog/habits-en.jpg)
+![Cubes that start low and scattered and end up tall and close together, with today in violet](/blog/habits.jpg)
 
 That's why I built [Today too](https://habitos.lesteban.dev/en), a habit tracker that works like a sheet of paper: you put an X on every day you do it and watch your year fill in. Each habit has its own frequency, so resting doesn't break your streak once you've hit your week. It's free, and you can [try the demo without an account](https://habitos.lesteban.dev/en/demo).
 

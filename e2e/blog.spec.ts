@@ -50,4 +50,23 @@ test.describe('Blog', () => {
     // Date badge rendered in the header
     await expect(page.locator('[data-testid="date-badge"]')).toBeVisible()
   })
+
+  for (const [lang, link] of [
+    ['en', 'Go to the blog page'],
+    ['es', 'Ver la página del blog'],
+  ] as const) {
+    test(`/${lang} shows the two newest posts and links to the blog`, async ({
+      page,
+    }) => {
+      await page.goto(`/${lang}`)
+      const cards = page.locator(`main a[href^="/${lang}/blog/"]`)
+      await expect(cards).toHaveCount(2)
+      await expect(cards.first()).toHaveAttribute(
+        'href',
+        `/${lang}/blog/how-to-stay-consistent-with-habits`
+      )
+      await page.getByRole('link', { name: link }).click()
+      await expect(page).toHaveURL(`/${lang}/blog`)
+    })
+  }
 })
