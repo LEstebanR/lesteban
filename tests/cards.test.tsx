@@ -59,6 +59,7 @@ const MOCK_DICT: Record<string, string> = {
   'december-2024': 'December 2024',
   current: 'Current',
   code: 'Code',
+  'read-post': 'Read',
   'live-demo': 'Live Demo',
 }
 
@@ -108,6 +109,20 @@ describe('BlogCard', () => {
   test('image is decorative so the title is not announced twice', () => {
     const { container } = render(<BlogCard post={post} />)
     expect(container.querySelector('img')?.getAttribute('alt')).toBe('')
+  })
+
+  test('shows the date and a hint to read it', () => {
+    const { container } = render(<BlogCard post={post} />)
+    expect(screen.getByText('2025-01-01')).toBeDefined()
+    // Hidden from assistive tech: the whole card is already the link
+    expect(container.textContent).toContain('Read')
+  })
+
+  test('the heading level follows the page', () => {
+    const { rerender } = render(<BlogCard post={post} />)
+    expect(screen.getByRole('heading', { level: 3 })).toBeDefined()
+    rerender(<BlogCard post={post} heading="h2" />)
+    expect(screen.getByRole('heading', { level: 2 })).toBeDefined()
   })
 
   test('renders tag badges when tags are present', () => {

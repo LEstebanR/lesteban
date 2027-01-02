@@ -52,6 +52,8 @@
   "lesfin": "LESFin",
   "hello": "Hi, I'm",
   "blog": "Blog",
+  "read-post": "Read",
+  "all-posts": "Go to the blog page",
   "no-posts": "No posts yet",
   "blog-description": "Articles on software development, productivity, and personal growth by Luis Esteban Ramirez.",
   "made-with": "Made with",

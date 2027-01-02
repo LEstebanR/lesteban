@@ -4,8 +4,8 @@ short_title: 'Constancia y hábitos'
 url: 'how-to-stay-consistent-with-habits'
 date: '2027-01-02'
 description: 'Cinco ideas para sostener un hábito: qué escribir, por dónde empezar, cuándo descansar y qué hacer el día que fallas.'
-image: '/blog/habits-es.jpg'
-image_position: '50% 100%'
+image: '/blog/habits.jpg'
+image_position: '62% 50%'
 tags: ['hábitos', 'constancia']
 ---
 
@@ -49,7 +49,7 @@ Lo que importa es volver pronto. Si ya llevas varios días por fuera, esta guía
 
 El esfuerzo de un solo día casi no se nota. El de varios meses sí, pero solo si queda registrado en alguna parte. Una hoja con equis te muestra lo que la memoria olvida: cuántas veces sí lo hiciste.
 
-![Planilla de Hoy también con los hábitos en filas, los días en columnas y una equis por cada día cumplido](/blog/habits-es.jpg)
+![Cubos que empiezan bajos y dispersos y terminan altos y juntos, con el día de hoy en violeta](/blog/habits.jpg)
 
 Por eso construí [Hoy también](https://habitos.lesteban.dev/es), una planilla de hábitos que funciona como una hoja de papel: pones una equis cada día que cumples y ves cómo se llena tu año. Cada hábito tiene su propia frecuencia, así que descansar no rompe la racha si ya cumpliste la semana. Es gratis y puedes [probar el demo sin crear una cuenta](https://habitos.lesteban.dev/es/demo).
 
